@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+:root,
+html.dark {
+  --obsidian: #070709;
+  --ice-grey: #d8dde4;
+  --racing-red: #e10600;
+  --page-bg: linear-gradient(
+    135deg,
+    #050507 0%,
+    #09090c 44%,
+    #3b0303 72%,
+    #a80500 90%,
+    #e10600 100%
+  );
+  --surface-glass: rgba(9, 10, 14, 0.74);
+  --surface-elevated: rgba(7, 7, 9, 0.88);
+  --text-primary: #d8dde4;
+  --text-muted: #9aa4b2;
+  --border-color: rgba(216, 221, 228, 0.14);
+  --nav-bg: rgba(255, 255, 255, 0.05);
+  color-scheme: dark;
+}
+
+html.light {
+  --page-bg: linear-gradient(
+    135deg,
+    #eef1f5 0%,
+    #d8dde4 48%,
+    #b8c1ce 74%,
+    #c4231e 92%,
+    #e10600 100%
+  );
+  --surface-glass: rgba(238, 241, 245, 0.8);
+  --surface-elevated: rgba(216, 221, 228, 0.92);
+  --text-primary: #070709;
+  --text-muted: #3d434d;
+  --border-color: rgba(7, 7, 9, 0.14);
+  --nav-bg: rgba(216, 221, 228, 0.55);
+  color-scheme: light;
+}
+
+html {
+  background-color: #070709;
+  color: var(--text-primary);
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background: var(--page-bg);
+  background-attachment: fixed;
+  color: var(--text-primary);
+  overflow-x: hidden;
+  transition: color 0.3s ease;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+@keyframes scrollPulse {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translateY(6px);
+    opacity: 1;
+  }
+}
+
+.animate-scroll-pulse {
+  animation: scrollPulse 2s ease-in-out infinite;
+}
